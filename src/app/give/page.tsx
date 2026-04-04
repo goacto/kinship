@@ -35,44 +35,44 @@ export default function GiveTrackerPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Give Tracker</h1>
-        <p className="text-gray-500 mt-1">Track your contributions and ideas for helping others</p>
+        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Give Tracker</h1>
+        <p className="text-gray-500 dark:text-gray-400 mt-1">Track your contributions and ideas for helping others</p>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white rounded-xl border border-gray-200 p-5">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-green-50">
+            <div className="p-2 rounded-lg bg-green-50 dark:bg-green-900/30">
               <CheckCircle size={20} className="text-green-600" />
             </div>
             <div>
-              <p className="text-2xl font-semibold text-gray-900">{givenCount}</p>
-              <p className="text-sm text-gray-500">Ways Given</p>
+              <p className="text-2xl font-semibold text-gray-900 dark:text-white">{givenCount}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Ways Given</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200 p-5">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-amber-50">
+            <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-900/30">
               <Lightbulb size={20} className="text-amber-600" />
             </div>
             <div>
-              <p className="text-2xl font-semibold text-gray-900">{ideaCount}</p>
-              <p className="text-sm text-gray-500">Ideas Pending</p>
+              <p className="text-2xl font-semibold text-gray-900 dark:text-white">{ideaCount}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Ideas Pending</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200 p-5">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-gray-100">
-              <Gift size={20} className="text-gray-600" />
+            <div className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700">
+              <Gift size={20} className="text-gray-600 dark:text-gray-300" />
             </div>
             <div>
-              <p className="text-2xl font-semibold text-gray-900">{entries.length}</p>
-              <p className="text-sm text-gray-500">Total Entries</p>
+              <p className="text-2xl font-semibold text-gray-900 dark:text-white">{entries.length}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Total Entries</p>
             </div>
           </div>
         </div>
@@ -88,8 +88,8 @@ export default function GiveTrackerPage() {
               onClick={() => setFilter(f)}
               className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
                 filter === f
-                  ? 'bg-gray-900 text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? 'bg-gray-900 dark:bg-white text-white dark:text-gray-900'
+                  : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600'
               }`}
             >
               {f === 'all' ? 'All' : f === 'given' ? 'Given' : 'Ideas'}
@@ -100,12 +100,12 @@ export default function GiveTrackerPage() {
 
       {/* Entries List */}
       {filteredEntries.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 text-center">
-          <Gift size={48} className="mx-auto text-gray-300 mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-8 text-center">
+          <Gift size={48} className="mx-auto text-gray-300 dark:text-gray-600 mb-4" />
+          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
             {entries.length === 0 ? 'No entries yet' : 'No matching entries'}
           </h3>
-          <p className="text-gray-500 mb-4">
+          <p className="text-gray-500 dark:text-gray-400 mb-4">
             {entries.length === 0
               ? 'Start tracking ways you help others from contact profiles.'
               : 'Try changing the filter to see more entries.'}
@@ -113,14 +113,14 @@ export default function GiveTrackerPage() {
           {entries.length === 0 && (
             <Link
               href="/contacts"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg hover:bg-gray-800 dark:hover:bg-gray-100"
             >
               View Contacts
             </Link>
           )}
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 divide-y divide-gray-100 dark:divide-gray-700">
           {filteredEntries.map((entry) => (
             <GiveEntryRow
               key={entry.id}
@@ -150,7 +150,7 @@ function GiveEntryRow({
   return (
     <div className="flex items-start gap-4 p-4">
       <div className={`p-2 rounded-lg ${
-        entry.type === 'idea' ? 'bg-amber-50' : 'bg-green-50'
+        entry.type === 'idea' ? 'bg-amber-50 dark:bg-amber-900/30' : 'bg-green-50 dark:bg-green-900/30'
       }`}>
         {entry.type === 'idea' ? (
           <Lightbulb size={18} className="text-amber-600" />
@@ -163,26 +163,26 @@ function GiveEntryRow({
         <div className="flex items-center gap-2 mb-1">
           <Link
             href={`/contacts/${entry.contactId}`}
-            className="text-sm font-medium text-gray-900 hover:underline"
+            className="text-sm font-medium text-gray-900 dark:text-white hover:underline"
           >
             {contactName}
           </Link>
           <span className={`text-xs px-2 py-0.5 rounded-full ${
-            entry.type === 'idea' ? 'bg-amber-100 text-amber-700' : 'bg-green-100 text-green-700'
+            entry.type === 'idea' ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300' : 'bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300'
           }`}>
             {entry.type === 'idea' ? 'Idea' : 'Given'}
           </span>
-          <span className="text-xs text-gray-400">{entry.category}</span>
+          <span className="text-xs text-gray-400 dark:text-gray-500">{entry.category}</span>
         </div>
-        <p className="text-sm text-gray-700">{entry.description}</p>
-        <p className="text-xs text-gray-400 mt-1">{formatDate(entry.date)}</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300">{entry.description}</p>
+        <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{formatDate(entry.date)}</p>
       </div>
 
       <div className="flex items-center gap-2">
         {entry.type === 'idea' && (
           <button
             onClick={onMarkDone}
-            className="text-xs px-3 py-1.5 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors"
+            className="text-xs px-3 py-1.5 bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 rounded-lg hover:bg-green-200 dark:hover:bg-green-900/70 transition-colors"
           >
             Mark Done
           </button>

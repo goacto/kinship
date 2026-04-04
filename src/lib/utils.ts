@@ -20,6 +20,11 @@ export function formatRelativeDate(date: string | Date): string {
 
   if (days === 0) return 'Today';
   if (days === 1) return 'Yesterday';
+  if (days === -1) return 'Tomorrow';
+  if (days < -1 && days > -7) return `In ${Math.abs(days)} days`;
+  if (days <= -7 && days > -30) return `In ${Math.floor(Math.abs(days) / 7)} weeks`;
+  if (days <= -30 && days > -365) return `In ${Math.floor(Math.abs(days) / 30)} months`;
+  if (days <= -365) return `In ${Math.floor(Math.abs(days) / 365)} years`;
   if (days < 7) return `${days} days ago`;
   if (days < 30) return `${Math.floor(days / 7)} weeks ago`;
   if (days < 365) return `${Math.floor(days / 30)} months ago`;

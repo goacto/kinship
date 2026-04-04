@@ -25,11 +25,14 @@ export function useInteractions(contactId?: string) {
     };
     await db.interactions.add(newInteraction);
 
-    // Update the contact's lastContactDate
-    await db.contacts.update(interaction.contactId, {
-      lastContactDate: interaction.date,
-      updatedAt: new Date().toISOString()
-    });
+    // Only update lastContactDate if the new interaction is more recent
+    const contact = await db.contacts.get(interaction.contactId);
+    if (contact && (!contact.lastContactDate || interaction.date > contact.lastContactDate)) {
+      await db.contacts.update(interaction.contactId, {
+        lastContactDate: interaction.date,
+        updatedAt: new Date().toISOString()
+      });
+    }
 
     return newInteraction;
   };
